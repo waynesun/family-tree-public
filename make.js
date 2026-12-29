@@ -52,7 +52,7 @@ const seen=new Set();for(const i of all(b)){const t=i.v.replace(/\(https?:[^)]*\
 const hit=(w,x)=>{const s=`${w}: “${x}”${i.chapter?`, in “${i.chapter}”`:''}${tag}`;if(!seen.has(s)){seen.add(s);mind.push(s)}};
 if(m=/[\w.+-]+@[\w-]+\.\w+/.exec(t))hit('An email address',m[0]);if(m=/\b\d{3}-\d{2}-\d{4}\b|\b[A-Z]{1,2}\d{6,10}\b/.exec(t))hit('What looks like an ID number',m[0]);
 else if(m=/\+?\d[\d\s().-]{8,}\d/.exec(t)){if(m[0].replace(/\D/g,'').length>=9&&!/\d{4}\s*[-–]\s*\d{4}/.test(m[0]))hit('A long number, perhaps a phone or ID number',m[0])}
-if(m=/\bborn[^.|]{0,20}?((?:\d{1,2} \w+|\w+ \d{1,2}),? (\d{4}))/i.exec(t))if(+m[2]>y)hit('The full birthday of someone who may be living',m[1])}}
+if(m=/\bborn[^.|]{0,20}?(\b(?:\d{1,2} (?!or |and |to )\p{L}+|\p{L}{3,} \d{1,2}),? (\d{4}))/iu.exec(t))if(+m[2]>y)hit('The full birthday of someone who may be living',m[1])}}
 if(books.length>1){const n=b=>all(b).filter(i=>i.kind==='photo'||i.kind==='quote').length,c=b=>(b.sections.story||[]).length;for(const b of books.slice(1))if(n(b)!==n(books[0])||c(b)!==c(books[0]))fix.push(`The ${b.langName} file doesn’t match the ${books[0].langName} one: it has a different number of chapters, photos or quotes.`)}
 return{fix:[...new Set(fix)],mind}};
 let frame;const draw=()=>{
