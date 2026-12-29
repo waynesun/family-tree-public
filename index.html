@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make a page for your family’s story</title>
+<meta name="description" content="Talk to ChatGPT or Claude about your family, and turn it into a private web page with photos, voices and evidence. Free, with nothing to install.">
+<link rel="stylesheet" href="look.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400;600&amp;family=Geist:wght@400;600&amp;display=swap">
+<script>try{if(localStorage.getItem("family-page-mode")==="dark")document.documentElement.dataset.mode="dark"}catch{}</script></head><body><main>
+<header class="bar"><nav class="tabs" aria-label="Pages"><a href="./" aria-current="page">Start</a><a href="example/">Example</a><a href="make.html">Your page</a></nav><div class="lang"><button class="mode" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<section class="open"><div><h1>Make a page for your family’s story</h1>
+<p>You talk. ChatGPT or Claude asks the questions, writes the story and looks for real records to stand beside it. Then this site turns it into a private page your relatives can open.</p>
+<p>It is free, and there is nothing to install. You can have a first page today and keep adding to it for years.</p>
+<div class="btns"><a class="btn" href="#talk">Begin</a><a class="btn two" href="example/">See an example</a></div></div>
+<figure><img src="example/street.jpg" width="934" height="695" alt="A shopping street in 1908 with striped awnings, streetcar tracks and people in long skirts and hats"><figcaption>Lowell, Massachusetts, in 1908, from the example page. Detroit Publishing Company, Library of Congress. <a href="https://www.loc.gov/item/2016814374/">Source</a></figcaption></figure></section>
+<section class="ch" id="talk"><div><h2>1. Start the conversation</h2>
+<p>Copy the message below. Then open ChatGPT or Claude, whichever you already use, paste it into a new chat and send it.</p>
+<div class="btns"><button class="btn" type="button" id="copy">Copy the message</button></div><p class="cap" id="copied" role="status"></p>
+<div class="btns"><a class="btn two" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn two" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+<p class="mute">To paste, press and hold in the message box on a phone, and choose Paste. On a computer, press Ctrl and V together, or Command and V on a Mac.</p></div>
+<div class="pics"><div class="p"><p>It will say hello and ask who you want to begin with. Answer the way you would tell a friend.</p><p style="margin:0">The message teaches it to ask one thing at a time, never make things up, and tell you about anything private before it goes on the page.</p></div>
+<details class="p"><summary>Read the message first</summary><pre id="msg" style="white-space:pre-wrap;font:400 .875rem/24px var(--cap);max-height:400px;overflow:auto;margin:16px 0 0" tabindex="0"></pre></details></div></section>
+<section class="ch"><div><h2>2. Tell it what you know</h2>
+<p>A name and one memory are enough to begin. You can speak instead of typing: tap the microphone in the app.</p>
+<p>When you have told it a few things, it gives you a <b>family file</b>. That is your story in a form this site can read. If it forgets, say: “Please give me my family file.”</p></div>
+<div class="pics"><div class="p"><b>Good things to have nearby</b><ul style="margin-bottom:0"><li>Old photos. Look at the backs too.</li><li>Letters, certificates and family books. Cover any ID numbers.</li><li>The phone number of your oldest relative.</li></ul></div>
+<div class="p"><b>Recording a relative</b><p style="margin:8px 0 0">Ask if they are happy to be recorded. Put your phone on the table, open its voice recorder and ask about one day, one house or one meal. Keep the recording: your page can play their voice.</p></div></div></section>
+<section class="ch"><div><h2>3. See your page</h2>
+<p>Bring the family file here and your page appears. Add your photos and recordings, and choose a password.</p>
+<div class="btns"><a class="btn" href="make.html">Put your page together</a></div></div>
+<div class="pics"><div class="p"><b>Your files stay with you</b><p style="margin:8px 0 0">This site has no accounts and keeps nothing. Your story, photos and recordings are put together inside your own browser and are never sent to us. What you type in ChatGPT or Claude goes to that company, under its own privacy rules.</p></div></div></section>
+<section class="ch"><div><h2>4. Come back any time</h2>
+<p>Remembered something new? Go back to the same chat and tell it. If the chat has become slow or forgetful, start a new one: paste the message again and attach your latest family file. It will carry on from there.</p></div>
+<div class="pics"><div class="p"><b>Is it always right?</b><p style="margin:8px 0 0">No. ChatGPT and Claude make mistakes. Open the links it gives you, listen again to anything it quotes, and ask a relative to read the page before you share it.</p></div></div></section>
+<p class="mute">The method comes from one family’s own research. <a href="method.html">How it works, and the rules behind it</a>. <a href="https://github.com/waynesun/family-tree-public">Code</a>.</p>
+</main><script>
+document.querySelector(".mode").onclick=()=>{const r=document.documentElement,d=r.dataset.mode==="dark";if(d)delete r.dataset.mode;else r.dataset.mode="dark";try{localStorage.setItem("family-page-mode",d?"light":"dark")}catch{}};
+const box=document.getElementById('msg'),btn=document.getElementById('copy'),note=document.getElementById('copied');let text='';
+fetch('starter.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{text=t;box.textContent=t}).catch(()=>{note.textContent='The message could not be loaded. Please refresh this page.'});
+btn.onclick=async()=>{try{if(!text)throw 0;await navigator.clipboard.writeText(text);note.textContent='Copied. Now open ChatGPT or Claude and paste it.'}
+catch{if(!text)return;box.parentElement.open=true;const s=getSelection(),r=document.createRange();r.selectNodeContents(box);s.removeAllRanges();s.addRange(r);note.textContent='Your browser blocked the copy. The message is selected on this page: copy it yourself.'}};
+</script></body></html>

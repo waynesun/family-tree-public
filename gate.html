@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>@META@<title>Family page</title>
+<style>
+:root{--edge:oklch(.6 0 0)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:oklch(.925 0 0);color:oklch(.25 0 0);font:16px/24px Geist,system-ui,sans-serif}
+form{width:min(400px,100%);padding:24px;display:grid;gap:16px;border-radius:8px;background:oklch(.95 0 0);border:1px solid oklch(.82 0 0)}
+label{font:400 28px/1.1 Besley,Georgia,serif;letter-spacing:-.01em}p{margin:0;color:oklch(.43 0 0);font-size:15px}#note{color:oklch(.5 .18 27)}#note:empty{display:none}
+input,button{width:100%;height:48px;border-radius:8px;border:1px solid var(--edge);font:inherit;padding:8px 16px;background:#fff;color:inherit}button{background:oklch(.25 0 0);color:oklch(.925 0 0);cursor:pointer}
+:focus-visible{outline:2px solid oklch(.25 0 0);outline-offset:3px}
+</style></head><body>
+<form id="gate"><label for="pw">Password</label><input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="note hint"><button type="submit">Open</button><p id="note" role="status"></p><p id="hint">@HINT@</p>
+<noscript><p>This preview can’t open the page. Open the file in a web browser, such as Chrome, Safari or Edge.</p></noscript></form>
+<script type="text/plain" id="sealed">@SEALED@</script>
+<script>
+/* The whole page, pictures and voices included, is encrypted (AES-GCM). The password makes the key; nothing here contains it. */
+{const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),f=document.getElementById('gate'),pw=document.getElementById('pw'),note=document.getElementById('note');
+pw.oninput=()=>note.textContent='';
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;note.textContent='';let p;
+try{if(!self.crypto?.subtle||!self.DecompressionStream)throw 0;
+const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.value.trim()),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes('@SALT@'),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('@IV@')},key,bytes(document.getElementById('sealed').textContent));
+p=JSON.parse(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+catch(x){b.disabled=false;note.textContent=x?.name==='OperationError'?'That password didn’t work. Check it and try again.':'This browser is too old to open the page. Try a newer one.';pw.select();return}
+document.querySelector('style').remove();document.head.insertAdjacentHTML('beforeend',p.head);document.body.innerHTML=p.body;scrollTo(0,0);const s=document.createElement('script');s.textContent=p.script;document.body.append(s)}}
+</script></body></html>

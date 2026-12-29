@@ -1,0 +1,26 @@
+{
+ "photos": {
+  "the mills": {
+   "src": "mills.jpg",
+   "w": 936,
+   "h": 682
+  },
+  "merrimack street": {
+   "src": "street.jpg",
+   "w": 934,
+   "h": 695
+  },
+  "the river": {
+   "src": "river.jpg",
+   "w": 928,
+   "h": 602
+  }
+ },
+ "clips": {
+  "1@4-9": "year.mp3",
+  "1@15-19": "bell.mp3",
+  "1@23-29": "tea.mp3",
+  "1@33-39": "flood.mp3",
+  "1@44-49": "table.mp3"
+ }
+}
